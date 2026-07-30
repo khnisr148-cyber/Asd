@@ -1,0 +1,30 @@
+-- โหลด Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- สร้าง Window
+local Window = Rayfield:CreateWindow({
+   Name = "Galaxy Lucky Block Hub",
+   LoadingTitle = "กำลังโหลด...",
+   LoadingSubtitle = "by Gemini",
+   ConfigurationSaving = { Enabled = false },
+   KeySystem = false
+})
+
+-- สร้าง Tab
+local MainTab = Window:CreateTab("หน้าหลัก", 4483362458)
+
+-- ปุ่มเสก Galaxy Lucky Block
+MainTab:CreateButton({
+   Name = "🌌 เสก Galaxy Lucky Block",
+   Callback = function()
+      -- ส่งค่า "Galaxy" ไปกับ Event
+      game:GetService("ReplicatedStorage"):WaitForChild("SpawnLuckyBlock"):FireServer("Galaxy")
+      
+      Rayfield:Notify({
+         Title = "สำเร็จ!",
+         Content = "เสก Galaxy Lucky Block เรียบร้อยแล้ว",
+         Duration = 2,
+         Image = 4483362458,
+      })
+   end,
+})
